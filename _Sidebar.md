@@ -8,6 +8,7 @@
 
 - [[User Interface]]
 - [[Slot Parameters]]
+- [[Samples]]
 - [[Trigger Modes and Choke]]
 - [[Performance Controls]]
 - [[Effects]]

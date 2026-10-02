@@ -36,15 +36,15 @@ in `tools\bin\` (ignored by git).
 
 | Folder | Contents |
 |---|---|
-| `engine/` | The DSP engine in plain C++20, **no JUCE**: oscillator, LFO, envelope, siren voice, pad router (trigger modes, choke, focus), filter, tape delay, spring reverb, FX chain, factory kit, engine |
+| `engine/` | The DSP engine in plain C++20, **no JUCE**: oscillator, LFO, envelope, siren voice, sample player, pad router (trigger modes, choke, focus), filter, saturator, tape delay, phaser, spring reverb, FX chain, factory kit, engine |
 | `plugin/` | JUCE wrapper: parameters, processor, state, kit files, config, UI (`plugin/ui/`) |
 | `tests/` | Catch2 tests for the engine and the plugin, plus an install test |
 | `cmake/` | Install and post-build helper scripts |
 | `tools/vst3validator/` | Separate CMake project that builds Steinberg's validator |
 | `docs/superpowers/` | Design spec and implementation plan |
 
-The engine is independent of JUCE and fully unit-tested; slots talk to their sound source through a
-`SoundSource` interface, so a sample player can be added later without touching the router or FX.
+The engine is independent of JUCE and fully unit-tested; slots talk to their sound source (siren or sample) through a
+`SoundSource` interface, so the router and the FX chain do not care which one is playing.
 
 ## Releases
 

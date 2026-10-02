@@ -4,20 +4,24 @@
 
 | What | Where | Contains |
 |---|---|---|
-| **Project state** | Inside your DAW project/preset, automatically | All 308 parameters, slot names, UI scale, "Editor folgt Fokus" |
-| **Kit file** (`.dgkit`) | Anywhere you like; the kit folder by default | The 16 slots (names + slot parameters) — **no effects** |
+| **Project state** | Inside your DAW project/preset, automatically | All 439 parameters, slot names, sample references, UI scale, "Editor follows focus" |
+| **Kit file** (`.dgkit`) | Anywhere you like; the kit folder by default | The 16 slots (source, name, slot parameters, sample file name), **no effects** |
+| **Samples of a kit** | In a folder named like the kit, next to the `.dgkit` file | The audio files used by the kit, see [[Samples]] |
+| **Pad mapping** | `%APPDATA%\Dubgefahren\settings.json`, per user | Note of pad 1 and grid origin (MIDI menu), see [[MIDI and Host Integration]] |
 
-Because kits don't contain effect settings, loading a kit swaps your sirens but keeps your current
-delay, reverb and filter setup.
+Because kits don't contain effect settings, loading a kit swaps your slots but keeps your current
+delay, phaser, reverb and filter setup.
 
 ## Kit menu, import, export
 
-- **Kit ▾ → Werks-Kit laden** — load the built-in [[Factory Kit]].
-- **Kit ▾ → *name*** — every `.dgkit` file in the kit folder is listed; click to load.
-- **Import** — pick a `.dgkit` file anywhere on disk.
-- **Export** — save the current 16 sirens as a `.dgkit` file (default: the kit folder).
+- **Kit ▾ → Load Factory Kit**: load the built-in [[Factory Kit]].
+- **Kit ▾ → New Empty Kit**: all 16 slots empty (pick a sound source for each pad).
+- **Kit ▾ → *name***: every `.dgkit` file in the kit folder is listed; click to load.
+- **Import**: pick a `.dgkit` file anywhere on disk.
+- **Export**: save the current 16 slots as a `.dgkit` file (default: the kit folder). Exporting to a new kit
+  copies the samples it uses next to the new file.
 
-Invalid or foreign files are rejected with an error message; your current sirens stay untouched.
+Invalid or foreign files are rejected with an error message; your current slots stay untouched.
 
 ## Kit folder
 
@@ -31,7 +35,7 @@ To use another folder, edit the config file inside the installed plugin:
 { "kitFolder": "D:\\Music\\Dubgefahren\\Kits" }
 ```
 
-- Open your editor **as administrator** — the file lives under *Program Files*.
+- Open your editor **as administrator**: the file lives under *Program Files*.
 - Backslashes must be doubled in JSON.
 - Environment variables are expanded, e.g. `"%USERPROFILE%\\Music\\Dubgefahren"`.
 - The file is read once when the plugin loads; restart your DAW (or reload the plugin) after editing.
@@ -41,23 +45,28 @@ To use another folder, edit the config file inside the installed plugin:
 
 ## The `.dgkit` format
 
-Plain JSON, easy to diff or generate:
+Plain JSON, easy to diff or generate. The current format version is **4**; versions 1 to 3 still load.
 
 ```json
 {
   "format": "dubgefahren-kit",
-  "version": 1,
+  "version": 4,
   "slots": [
-    { "name": "Classic",
+    { "source": "synth", "name": "Classic",
       "params": { "wave": 3, "pw": 0.5, "pitch": 600, "lfoShape": 0, "lfoRate": 4,
                   "lfoSync": 0, "lfoSyncDiv": 4, "lfoDepth": 7, "sweepAmt": 0, "sweepTime": 0.5,
                   "attack": 0.005, "release": 0.4, "trigMode": 0, "oneShot": 1, "choke": 0,
-                  "vol": -9, "pan": 0, "send": 0.4 } }
+                  "vol": -9, "pan": 0, "send": 0.4, "tune": 0, "smpStart": 0, "loopStart": 0,
+                  "smpEnd": 1, "loop": 0, "reverse": 0, "xfade": 5 } },
+    { "source": "sample", "name": "Horn", "sample": "horn.wav", "params": { "…": "…" } },
+    { "source": "empty", "name": "", "params": { "…": "…" } }
     // … exactly 16 slots
   ]
 }
 ```
 
+- `source` is `synth`, `sample` or `empty`. A sample slot also has `sample`: the file name inside the kit's
+  sample folder (no path, no `..`).
 - Choice parameters are stored as indices (e.g. `wave`: 0 sine, 1 triangle, 2 saw, 3 square;
   `trigMode`: 0 gate, 1 latch, 2 one-shot; `choke`: 0 none, 1–4).
 - Missing keys fall back to defaults, unknown keys are ignored, out-of-range values are clamped.

@@ -1,11 +1,15 @@
 # Factory Kit
 
-The factory kit ("Werks-Kit") is built into the plugin and loaded by default. Reload it any time from
-the kit menu, or reset a single slot via right-click → *Auf Werkseinstellung zurücksetzen*.
+The factory kit is built into the plugin and loaded by default. Reload it any time from the kit menu
+(*Kit ▾ → Load Factory Kit*), or reset a single slot via right-click → *Reset to Factory Default*.
+All 16 slots of the factory kit are sirens.
+
+The note column shows the default mapping (pad 1 = note 36); the **MIDI ▾** menu can change it, see
+[[MIDI and Host Integration]].
 
 | Pad | Note | Name | Mode | Choke | Character |
 |---|---|---|---|---|---|
-| 1 | 36 | Classic | Gate | – | Square wave, square LFO at 4 Hz, a fifth deep — the archetypal dub siren |
+| 1 | 36 | Classic | Gate | – | Square wave, square LFO at 4 Hz, a fifth deep: the archetypal dub siren |
 | 2 | 37 | Wail | Latch | – | Slow triangle LFO (0.5 Hz) over an octave |
 | 3 | 38 | Trill | Gate | – | Fast square LFO (12 Hz), small depth |
 | 4 | 39 | Laser | One-Shot | 1 | Saw, 3-octave sweep falling in 0.25 s |
