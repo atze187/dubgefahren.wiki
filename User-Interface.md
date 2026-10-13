@@ -36,7 +36,7 @@ The 16 pads are laid out like a 4×4 pad controller. By default **pad 1 (note 36
 top right; the MIDI menu can put pad 1 at the top left instead (for example for the Intech Grid BU16).
 
 - A pad glows while its sound plays.
-- Latched pads and the **focus** slot (the one the performance controls act on) are marked.
+- A **latched** pad shows a light dot with a dark ring in its top right corner; the **focus** slot (the one the performance controls act on) has an amber outline.
 - The slot currently shown in the editor is outlined.
 - An **empty** pad is dark; click it to choose a sound source (*Synth* or a sample).
 - A pad whose sample file is missing is shown in orange.
@@ -44,11 +44,25 @@ top right; the MIDI menu can put pad 1 at the top left instead (for example for 
 **Left-click and hold** a pad to select it and hear it (it plays like Gate mode for as long as you hold,
 whatever its trigger mode). **Right-click** a pad for:
 
-- *Copy*: copy the slot's sound and name
+- *Copy*: copy the slot's sound, name and colour
 - *Paste*: paste into this slot
 - *Reset to Factory Default*: reset this slot to its factory siren
 - *Rename*: rename the slot (max. 32 characters)
-- *Clear Slot*: make the slot empty
+- *Clear Slot*: make the slot empty (its colour goes back to green)
+- *Colour*: give the pad one of eight colours (see below)
+
+### Pad colours
+
+Pads with a sound source can be coloured to mark groups of sounds — a group is simply several pads with the
+same colour. Choose from **Green** (default), **Turquoise**, **Blue**, **Violet**, **Pink**, **Red**, **Orange** and
+**Yellow** via right-click → *Colour*; the current colour is ticked. Empty pads cannot be coloured.
+
+- At rest the colour shows as a shimmer along the bottom of the pad; while the pad plays, the whole pad lights
+  up in its colour with a glow, and the text switches to a dark shade of the same colour.
+- The waveform of a sample slot is drawn in the slot colour.
+- *Copy*/*Paste* carries the colour; *Clear Slot* and *Reset to Factory Default* set it back to green;
+  replacing a sample keeps it.
+- Colours are saved in the project and in kits. They are not host parameters, so they cannot be automated.
 
 ## Slot editor
 

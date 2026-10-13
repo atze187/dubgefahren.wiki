@@ -86,4 +86,3 @@ Choke groups work as for sirens. Of the [[Performance Controls]] only **Pitch** 
 
 - Samples are decoded in the background when you pick them; a slot is silent for a moment while its file loads.
 - Playback uses cubic interpolation. Sample playback and the stretch factor are not tempo-synced.
-- Per-pad colours are not available yet.

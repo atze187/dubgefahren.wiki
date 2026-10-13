@@ -21,6 +21,7 @@ into oblivion.
 - Configurable **pad mapping**: choose the note of pad 1 and flip the grid (made for the Intech Grid BU16)
 - 439 automatable parameters: map everything from your DAW
 - Kits: save and load all 16 slots as `.dgkit` files, with their samples; 16-siren factory kit built in
+- Per-pad colours (eight colours) to mark groups of sounds
 - Scalable UI (75–200 %)
 
 ## Pages
