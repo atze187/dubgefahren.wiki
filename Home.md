@@ -12,7 +12,7 @@ into oblivion.
 ## Features
 
 - 16 slots, one voice each, up to 16 sounds at once
-- Per slot a sound source: dub **siren** (waveform, pitch, pitch LFO with 5 shapes incl. sample & hold, free or tempo-synced, pitch sweep), **sample** (WAV, AIFF, MP3, FLAC with start, loop, end, reverse and tune), or empty
+- Per slot a sound source: dub **siren** (waveform, pitch, pitch LFO with 5 shapes incl. sample & hold, free or tempo-synced, pitch sweep), **sample** (WAV, AIFF, MP3, FLAC with start, loop, end, reverse, tune and a vintage S950-style time-stretch up to 800 %), or empty
 - Per slot: envelope, volume, pan, FX send
 - Trigger modes per slot: **Gate**, **Latch**, **One-Shot**
 - Four **choke groups** with click-free 5 ms fades

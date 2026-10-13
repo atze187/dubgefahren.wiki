@@ -49,6 +49,28 @@ survive replacing a sample by a longer or shorter one.
 - **Tune** (−24 … +24 semitones) transposes the sample by changing its playback speed. The performance
   *Pitch* control adds to it.
 
+## Stretch
+
+Sample slots have a vintage time-stretch in the style of the Akai S950: the sample is cut into short
+pieces (grains) that are repeated or skipped and joined with short crossfades. The duration changes,
+the pitch does not. The slightly metallic, robotic seams are part of the sound — this is not a clean
+modern algorithm.
+
+| Control | Range | Default | Meaning |
+|---|---|---|---|
+| **Stretch** | Off / All / Loop | Off | *Off*: the sample plays exactly as without stretch. *All*: everything from *S* to *E* is stretched. *Loop*: the beginning (*S* to *L*) plays normally, only the loop region is stretched — needs **Loop** on (the editor shows "needs Loop" otherwise). |
+| **Factor** | 50 – 800 % | 100 % | Duration relative to the original: 200 % = twice as long, 800 % = eight times as long, 50 % = half as long. The knob centre is 100 %. |
+| **Grain** | 5 – 100 ms | 20 ms | Grain size. Short grains sound metallic and rough, long grains softer with audible repeats. |
+
+- **Tune** and the performance **Pitch** only change the pitch while stretching, not the duration.
+- With Stretch on and **Loop** on, *Loop X-Fade* has no effect (the grain crossfades take its place) and is greyed out.
+- **Reverse** stretches backwards from the end of the region.
+- Typical uses: fit a break to a new tempo (e.g. 130 → 170 BPM is a factor of about 76 %), or stretch a short
+  sound into a long pad or drone (400 – 800 % with grains of 50 – 100 ms sounds smoothest).
+- Changing the factor while a note plays glides smoothly; a new grain size applies from the next grain.
+- Stretch, Factor and Grain are automatable parameters and are saved in kits. Replacing or resetting the
+  sample resets them together with the markers.
+
 ## Trigger modes with samples
 
 | Mode | Behaviour |
@@ -63,5 +85,5 @@ Choke groups work as for sirens. Of the [[Performance Controls]] only **Pitch** 
 ## Good to know
 
 - Samples are decoded in the background when you pick them; a slot is silent for a moment while its file loads.
-- Playback uses cubic interpolation. Sample playback is not tempo-synced.
-- Stretching and per-pad colours are not available yet.
+- Playback uses cubic interpolation. Sample playback and the stretch factor are not tempo-synced.
+- Per-pad colours are not available yet.

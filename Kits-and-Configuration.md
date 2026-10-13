@@ -45,19 +45,20 @@ To use another folder, edit the config file inside the installed plugin:
 
 ## The `.dgkit` format
 
-Plain JSON, easy to diff or generate. The current format version is **4**; versions 1 to 3 still load.
+Plain JSON, easy to diff or generate. The current format version is **5**; versions 1 to 4 still load (missing stretch keys default to off, 100 % and 20 ms).
 
 ```json
 {
   "format": "dubgefahren-kit",
-  "version": 4,
+  "version": 5,
   "slots": [
     { "source": "synth", "name": "Classic",
       "params": { "wave": 3, "pw": 0.5, "pitch": 600, "lfoShape": 0, "lfoRate": 4,
                   "lfoSync": 0, "lfoSyncDiv": 4, "lfoDepth": 7, "sweepAmt": 0, "sweepTime": 0.5,
                   "attack": 0.005, "release": 0.4, "trigMode": 0, "oneShot": 1, "choke": 0,
                   "vol": -9, "pan": 0, "send": 0.4, "tune": 0, "smpStart": 0, "loopStart": 0,
-                  "smpEnd": 1, "loop": 0, "reverse": 0, "xfade": 5 } },
+                  "smpEnd": 1, "loop": 0, "reverse": 0, "xfade": 5, "stretch": 0, "stretchPct": 100,
+                  "grainMs": 20 } },
     { "source": "sample", "name": "Horn", "sample": "horn.wav", "params": { "…": "…" } },
     { "source": "empty", "name": "", "params": { "…": "…" } }
     // … exactly 16 slots
@@ -68,7 +69,7 @@ Plain JSON, easy to diff or generate. The current format version is **4**; versi
 - `source` is `synth`, `sample` or `empty`. A sample slot also has `sample`: the file name inside the kit's
   sample folder (no path, no `..`).
 - Choice parameters are stored as indices (e.g. `wave`: 0 sine, 1 triangle, 2 saw, 3 square;
-  `trigMode`: 0 gate, 1 latch, 2 one-shot; `choke`: 0 none, 1–4).
+  `trigMode`: 0 gate, 1 latch, 2 one-shot; `choke`: 0 none, 1–4; `stretch`: 0 off, 1 all, 2 loop).
 - Missing keys fall back to defaults, unknown keys are ignored, out-of-range values are clamped.
 - Files from a newer format version, with ≠ 16 slots, or larger than 1 MB are rejected.
 - Names are UTF-8 (umlauts are fine), max. 32 characters.
