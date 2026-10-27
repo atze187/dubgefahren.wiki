@@ -12,6 +12,21 @@
 The binaries are not code-signed. If Windows SmartScreen warns when you open the zip or the
 plugin, choose *More info → Run anyway*, or unblock the zip in its file properties before unzipping.
 
+## macOS (experimental)
+
+The macOS build is a universal VST3 (Apple Silicon and Intel, macOS 11 or newer). It is built and
+validated automatically on GitHub Actions, but **it has not been tested on real hardware** and it is
+**not notarized**. There is no AU version.
+
+1. Download `Dubgefahren-vX.Y.Z-macos.zip` from the [releases page](https://github.com/atze187/dubgefahren/releases) (not every release has one).
+2. Unzip it and copy the **whole** `Dubgefahren.vst3` folder to `~/Library/Audio/Plug-Ins/VST3/`.
+3. Remove the quarantine flag, otherwise macOS refuses to load the plugin:
+   `xattr -cr ~/Library/Audio/Plug-Ins/VST3/Dubgefahren.vst3`
+4. Start your DAW and rescan plugins.
+
+The config file is at `~/Library/Audio/Plug-Ins/VST3/Dubgefahren.vst3/Contents/Resources/Dubgefahren.config.json`
+(see [[Kits and Configuration]]). If you try it, feedback is very welcome.
+
 ## From source
 
 See [[Building from Source]]. `build.ps1 install` (run in an administrator PowerShell) copies

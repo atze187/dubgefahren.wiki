@@ -2,8 +2,8 @@
 
 ## Requirements
 
-- Windows 10/11 x64
-- Visual Studio 2022 or 2026 with the **Desktop development with C++** workload (includes MSVC and CMake)
+- Windows 10/11 x64 with Visual Studio 2022 or 2026 and the **Desktop development with C++** workload (includes MSVC and CMake), or
+- macOS 11 or newer with the Xcode command line tools, CMake 3.25+ and Ninja (so far only built on GitHub Actions)
 - Git
 
 JUCE 8.0.15 and Catch2 are fetched automatically by CMake on the first configure.
@@ -28,6 +28,20 @@ powershell -NoProfile -ExecutionPolicy Bypass -File build.ps1 all
 Option: `-Config Debug|Release` (default Release).
 Output: `build\plugin\Dubgefahren_artefacts\Release\VST3\Dubgefahren.vst3`.
 
+`build.ps1` is a thin wrapper around the CMake presets in `CMakePresets.json`, which you can also call directly
+(this is how the macOS build works):
+
+| Preset | Platform |
+|---|---|
+| `windows-x64` (build/test: `windows-release`, `windows-debug`) | Windows x64, Visual Studio |
+| `macos-universal` (build/test: `macos-release`) | macOS, Ninja, `arm64;x86_64`, deployment target 11.0, build folder `build-macos/` |
+
+```bash
+cmake --preset macos-universal
+cmake --build --preset macos-release --parallel
+ctest --preset macos-release
+```
+
 For pluginval, download `pluginval_Windows.zip` from
 [Tracktion/pluginval releases](https://github.com/Tracktion/pluginval/releases) and put `pluginval.exe`
 in `tools\bin\` (ignored by git).
@@ -48,10 +62,12 @@ The engine is independent of JUCE and fully unit-tested; slots talk to their sou
 
 ## Releases
 
-Pushing a tag `v*` runs `.github/workflows/release.yml` on a GitHub-hosted Windows runner: build,
-tests, Steinberg validator, pluginval — and, if everything passes, a GitHub release with
-`Dubgefahren-<tag>-win64.zip`. The workflow can also be started manually from the Actions tab; the zip
-is then available as a build artifact without a release.
+Pushing a tag `v*` runs `.github/workflows/release.yml`. The jobs `windows` and `macos` run in parallel on
+GitHub-hosted runners; each does build, tests, Steinberg validator and pluginval, then uploads its zip
+(`Dubgefahren-<tag>-win64.zip`, `Dubgefahren-<tag>-macos.zip`; the macOS bundle is ad-hoc signed and checked with
+`codesign --verify`). The job `publish` attaches the zips of all successful jobs to the GitHub release, so a failing
+macOS job does not block the Windows release. The workflow can also be started manually from the Actions tab; the
+zips are then available as build artifacts without a release.
 
 ## License
 
