@@ -4,7 +4,7 @@ The factory kit is built into the plugin and loaded by default. Reload it any ti
 (*Kit ▾ → Load Factory Kit*), or reset a single slot via right-click → *Reset to Factory Default*.
 All 16 slots of the factory kit are sirens.
 
-The note column shows the default mapping (pad 1 = note 36); the **MIDI ▾** menu can change it, see
+The note column shows the default mapping (pad 1 = note 36); *Settings → MIDI* can change it, see
 [[MIDI and Host Integration]].
 
 | Pad | Note | Name | Mode | Choke | Character |

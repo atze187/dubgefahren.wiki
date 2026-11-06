@@ -10,13 +10,13 @@ The binaries are not code-signed. Choose *More info → Run anyway*, or unblock 
 file properties before unzipping.
 
 **Pads don't react.**
-By default the pads answer to notes 36–51. Check that your controller sends those notes to the track, or set
-*Pad 1 note* in the **MIDI ▾** menu to the first note your controller sends. Notes outside the 16-note range
+By default the pads answer to notes 36–51. Check that your controller sends those notes to the track, or open
+**Settings → MIDI** and use MIDI learn to assign the notes your controller sends. Notes that no pad owns
 are ignored. Some DAWs label note 36 as C1, others as C2.
 
 **The pads in the plugin are in a different order than on my controller.**
-Use the **MIDI ▾** menu: *Pad 1 at top left* flips the pad grid. The Intech Grid BU16 needs *Pad 1 note* 32
-and *Pad 1 at top left*.
+Open **Settings → MIDI**: *Pad 1 at top left* flips the pad grid, and MIDI learn assigns any note to any pad.
+The Intech Grid BU16 sends notes 32–47 from the top left.
 
 **A pad is silent.**
 An empty slot makes no sound: click the pad to choose *Synth* or a sample. A pad shown in **orange** has a
@@ -44,7 +44,7 @@ A little tape noise runs in the delay loop. It is inaudible at moderate feedback
 feedback is high; lower *Delay Feedback* or *Delay Mix*.
 
 **Loud sounds get quieter when I turn Drive up.**
-The Drive saturation compensates the level only partly: moderate signals get louder with the knob, very loud
+The Drive saturation compensates the level only partly: moderate signals get louder with the slider, very loud
 signals get slightly quieter at the top. Lower the slot volume or accept it as part of the sound. See [[Effects]].
 
 **The phaser does nothing.**

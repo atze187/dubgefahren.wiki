@@ -25,7 +25,7 @@ A saturation that changes character as you turn it up:
 - **0** passes the signal through untouched.
 - **Lower half:** soft and warm. A gentle asymmetry adds even harmonics, like a tape or tube stage.
 - **Upper half:** increasingly hard, biting clipping.
-- The level is compensated only partly: for moderate signals the level rises with the knob, very loud
+- The level is compensated only partly: for moderate signals the level rises with the slider, very loud
   signals get slightly quieter towards the top. The output limiter catches the peaks.
 - The saturator is anti-aliased (no fizz on high notes) and has no latency.
 - Because of that anti-aliasing the highs are softened a little as soon as Drive is above zero

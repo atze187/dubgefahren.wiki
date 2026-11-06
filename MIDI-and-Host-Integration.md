@@ -4,7 +4,7 @@
 
 | Message | Effect |
 |---|---|
-| Note on, pad 1 note … pad 1 note + 15 (any channel) | Triggers slot 1–16 |
+| Note on for a pad's note (any channel) | Triggers that pad's slot |
 | Note off for those notes, or note on with velocity 0 | Note off for that slot (Gate mode) |
 | Anything else (other notes, CC, pitch bend, SysEx, …) | Ignored |
 
@@ -13,23 +13,43 @@ Velocity is ignored. The plugin produces no MIDI output.
 By default the 16 pads answer to notes **36–51** (pad 1 = note 36, bottom left), which is where most 4×4 pad
 controllers and DAW drum-pad layouts start. Some DAWs call note 36 "C1", others "C2".
 
-## Pad mapping (MIDI menu)
+## Pad mapping, MIDI learn and profiles
 
-The **MIDI ▾** menu in the plugin header changes the mapping:
+Each of the 16 pads has its own MIDI note. By default pad 1 is note 36, pad 2 is 37 and so on, with pad 1 at the
+bottom left of the pad grid. Change this in **Settings → MIDI**:
 
-- **Pad 1 note:** the MIDI note of the first pad; the other 15 pads follow on consecutive notes.
-- **Pad 1 at top left:** flips the pad grid so that pad 1 is at the top left (default: bottom left).
+![Settings, MIDI tab](images/settings-midi.png)
 
-The setting is stored per user in `%APPDATA%\Dubgefahren\settings.json` and applies to every project and
-instance (it is not part of a project or a kit).
+**MIDI learn:** click a pad in the grid (it shows *PRESS…*), then press a pad on your controller or a key on
+your keyboard. Choose the next pad by hand; there is no auto-advance. Clicking the pad again or pressing Esc
+cancels. If the note already belongs to another pad, it moves to the pad you are learning and that pad becomes
+unassigned. Every assignment is saved at once.
 
-**Intech Grid BU16:** it sends its buttons row by row from the top left, starting at note 32. Set *Pad 1 note*
-to 32 and enable *Pad 1 at top left*, and the grid matches the controller.
+**Pad 1 at top left:** only changes how the grid is drawn, so it matches your controller (default: bottom left).
+
+**Profiles:** the assignment lives in a profile. *Default* is always there and cannot be renamed or deleted.
+*New* creates a profile (a copy of *Default*), *Rename* and *Delete* work on the selected one. A plugin cannot
+tell which controller is connected, so you pick the profile yourself. Profiles are plain JSON files in
+`%APPDATA%\Dubgefahren\Profiles` (macOS: `~/Library/Application Support/Dubgefahren/Profiles`); *Open profile
+folder* shows the folder:
+
+```json
+{ "padOrigin": "topLeft", "notes": [32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47] }
+```
+
+`null` in `notes` leaves a pad without a note. To share a profile with a colleague who has the same controller,
+send them the file and have them drop it into their profile folder; it shows up in the list the next time they
+open the tab. The settings are stored per user in `%APPDATA%\Dubgefahren\settings.json` and apply to every
+project and instance (they are not part of a project or a kit). Settings written by older versions (*Pad 1
+note*, *Pad 1 at top left*) become the *Default* profile on the first start.
+
+**Intech Grid BU16:** it sends its buttons row by row from the top left, starting at note 32. Create a profile
+with notes 32–47 and *Pad 1 at top left* (or learn the 16 pads one by one), and the grid matches the controller.
 
 ## Controlling parameters
 
-Everything is a regular, automatable VST3 parameter; there is no internal MIDI learn.
-Use your DAW's MIDI mapping or automation instead. The 23 global parameters come first in the
+Everything is a regular, automatable VST3 parameter; MIDI learn exists only for the pad notes, not for
+parameters. Use your DAW's MIDI mapping or automation for those. The 23 global parameters come first in the
 parameter list, so they are easy to find:
 
 | Group | Parameters (as shown in the host) |

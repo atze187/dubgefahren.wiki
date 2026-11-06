@@ -59,7 +59,7 @@ modern algorithm.
 | Control | Range | Default | Meaning |
 |---|---|---|---|
 | **Stretch** | Off / All / Loop | Off | *Off*: the sample plays exactly as without stretch. *All*: everything from *S* to *E* is stretched. *Loop*: the beginning (*S* to *L*) plays normally, only the loop region is stretched — needs **Loop** on (the editor shows "needs Loop" otherwise). |
-| **Factor** | 50 – 800 % | 100 % | Duration relative to the original: 200 % = twice as long, 800 % = eight times as long, 50 % = half as long. The knob centre is 100 %. |
+| **Factor** | 50 – 800 % | 100 % | Duration relative to the original: 200 % = twice as long, 800 % = eight times as long, 50 % = half as long. The slider centre is 100 %. |
 | **Grain** | 5 – 100 ms | 20 ms | Grain size. Short grains sound metallic and rough, long grains softer with audible repeats. |
 
 - **Tune** and the performance **Pitch** only change the pitch while stretching, not the duration.

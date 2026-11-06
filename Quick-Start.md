@@ -3,8 +3,8 @@
 1. **Load it.** Put Dubgefahren on an instrument/MIDI track in your DAW and open its window.
 2. **Play it.** Send MIDI notes **36–51** (C1–D#2 in most DAWs; some label note 36 as C2).
    Note 36 plays slot 1, note 51 plays slot 16, the same layout as a 4×4 drum pad grid, pad 1 bottom left.
-   Your controller starts on another note, or its pads are numbered from the top? The **MIDI ▾** menu in the
-   header sets the note of pad 1 and can put pad 1 at the top left (see [[MIDI and Host Integration]]).
+   Your controller starts on another note, or its pads are numbered from the top? **Settings → MIDI** in the
+   header lets you learn the notes pad by pad and can put pad 1 at the top left (see [[MIDI and Host Integration]]).
    No controller at hand? Click and hold a pad in the plugin window to hear it.
 3. **Find a sound you like.** The factory kit is loaded by default, see [[Factory Kit]]. Slot 1 "Classic"
    is the archetypal dub siren.

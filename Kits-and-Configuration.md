@@ -7,7 +7,7 @@
 | **Project state** | Inside your DAW project/preset, automatically | All 439 parameters, slot names, sample references, UI scale, "Editor follows focus" |
 | **Kit file** (`.dgkit`) | Anywhere you like; the kit folder by default | The 16 slots (source, name, slot parameters, sample file name), **no effects** |
 | **Samples of a kit** | In a folder named like the kit, next to the `.dgkit` file | The audio files used by the kit, see [[Samples]] |
-| **Pad mapping** | `%APPDATA%\Dubgefahren\settings.json`, per user | Note of pad 1 and grid origin (MIDI menu), see [[MIDI and Host Integration]] |
+| **Pad mapping** | `%APPDATA%\Dubgefahren\settings.json` and `%APPDATA%\Dubgefahren\Profiles`, per user | Pad profiles (note per pad, grid origin) and the kit folder (*Settings*), see [[MIDI and Host Integration]] |
 
 Because kits don't contain effect settings, loading a kit swaps your slots but keeps your current
 delay, phaser, reverb and filter setup.
@@ -27,7 +27,11 @@ Invalid or foreign files are rejected with an error message; your current slots 
 
 Default: `Documents\Dubgefahren\Kits` (created automatically).
 
-To use another folder, edit the config file inside the installed plugin:
+To use another folder, pick it in **Settings → Kits** (*Change…*; *Open folder* shows it, *Use default* goes back to the default). If the folder in your settings is gone, the plugin falls back to the config file below (or the default folder) and shows a warning there.
+
+![Settings, Kits tab](images/settings-kits.png)
+
+Alternatively, edit the config file inside the installed plugin:
 
 `C:\Program Files\Common Files\VST3\Dubgefahren.vst3\Contents\Resources\Dubgefahren.config.json`
 
