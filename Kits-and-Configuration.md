@@ -41,7 +41,8 @@ Alternatively, edit the config file inside the installed plugin:
 
 - Open your editor **as administrator**: the file lives under *Program Files*.
 - Backslashes must be doubled in JSON.
-- Environment variables are expanded, e.g. `"%USERPROFILE%\\Music\\Dubgefahren"` on Windows or `"%HOME%/Music/Dubgefahren"` on macOS.
+- Environment variables are expanded, e.g. `"%USERPROFILE%\\Music\\Dubgefahren"` on Windows or `"%HOME%/Music/Dubgefahren"` on macOS and Linux.
+- On Linux the file is `~/.vst3/Dubgefahren.vst3/Contents/Resources/Dubgefahren.config.json`; the default folder is `~/Documents/Dubgefahren/Kits`.
 - On macOS the file is `~/Library/Audio/Plug-Ins/VST3/Dubgefahren.vst3/Contents/Resources/Dubgefahren.config.json`; the default folder is `~/Documents/Dubgefahren/Kits`.
 - The file is read once when the plugin loads; restart your DAW (or reload the plugin) after editing.
 - If the file is missing, empty or invalid, or the folder doesn't exist, the default folder is used.

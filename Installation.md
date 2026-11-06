@@ -27,6 +27,20 @@ validated automatically on GitHub Actions, but **it has not been tested on real 
 The config file is at `~/Library/Audio/Plug-Ins/VST3/Dubgefahren.vst3/Contents/Resources/Dubgefahren.config.json`
 (see [[Kits and Configuration]]). If you try it, feedback is very welcome.
 
+## Linux (experimental)
+
+The Linux build is an x86_64 VST3, built on Ubuntu 22.04 (glibc 2.35 or newer). It is built and validated
+automatically on GitHub Actions (tests, Steinberg validator, pluginval), but **it has not been tested in a real DAW**.
+
+1. Download `Dubgefahren-vX.Y.Z-linux-x64.zip` from the [releases page](https://github.com/atze187/dubgefahren/releases) (not every release has one).
+2. Unzip it and copy the **whole** `Dubgefahren.vst3` folder to `~/.vst3/`.
+3. Start your DAW and rescan plugins.
+
+You need a desktop with X11 (or XWayland), ALSA and fontconfig, and a monospace font such as DejaVu Sans Mono,
+because the interface uses the system monospace font. The config file is at
+`~/.vst3/Dubgefahren.vst3/Contents/Resources/Dubgefahren.config.json` (see [[Kits and Configuration]]); your
+settings and pad profiles live in `~/.config/Dubgefahren`. If you try it, feedback is very welcome.
+
 ## From source
 
 See [[Building from Source]]. `build.ps1 install` (run in an administrator PowerShell) copies

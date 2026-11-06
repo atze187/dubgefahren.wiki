@@ -1,6 +1,6 @@
 # Dubgefahren
 
-**Dubgefahren** is a free VST3 instrument for Windows (and, experimentally, macOS) that puts **16 dub sirens** under your fingers.
+**Dubgefahren** is a free VST3 instrument for Windows (and, experimentally, macOS and Linux) that puts **16 dub sirens** under your fingers.
 Each pad is its own fully editable siren (classic square-LFO wails, lasers, risers, drops, UFO bleeps) or
 plays a sample, and all of them run through a shared dub effects chain: drive, a morphing filter, a tape
 delay that can self-oscillate with a phaser on the echoes, and a spring reverb.
@@ -42,7 +42,7 @@ into oblivion.
 
 ## Requirements
 
-- Windows 10/11, 64-bit, or macOS 11 or newer (Apple Silicon or Intel; experimental, see [[Installation]])
+- Windows 10/11, 64-bit, macOS 11 or newer (Apple Silicon or Intel), or Linux x86_64 (macOS and Linux are experimental, see [[Installation]])
 - A VST3 host (DAW)
 
 ## License
